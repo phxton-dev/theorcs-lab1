@@ -118,6 +118,25 @@ func (graph *Graph) dfs(current, end int, visited map[int]bool) []int {
 	return nil
 }
 
+//eccentricity: bfs from evt vertex, track distances, return the
+//longest one found (unreachable pairs skipped)
+// func (graph *Graph) eccentricity() int {
+// 	longest := 0
+// 	for start := range graph.names {
+// 		dist := map[int]int{start: 0}
+// 		for queue := []int{start}; len(queue) > 0; queue = queue[1:] {
+// 			for _, neighbor := range graph.neighbors[queue[0]] {
+// 				if _, seen := dist[neighbor]; !seen {
+// 					dist[neighbor] = dist[queue[0]] + 1
+// 					longest = max(longest, dist[neighbor])
+// 					queue = append(queue, neighbor)
+// 				}
+// 			}
+// 		}
+// 	}
+// 	return longest
+// }
+
 /*<----------->*/
 //main
 /*<----------->*/
@@ -141,4 +160,5 @@ func main() {
 	start, end := graph.find("Olshan"), graph.find("104F A")
 	graph.printPath("BFS", graph.bfs(start, end))
 	graph.printPath("DFS", graph.dfs(start, end, map[int]bool{}))
+	// fmt.Println("Eccentricity:", graph.eccentricity()) // 14
 }
